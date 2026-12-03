@@ -4,7 +4,7 @@
 |---|---|---|
 | Người 1 | Nguyễn Hoàng Trung | trungtk03 |
 | Người 2 | Trương Anh Đức | TADIZB |
-| Người 3 | Nguyễn Huy Hoàng | *(chờ cập nhật)* |
+| Người 3 | Nguyễn Huy Hoàng | nguyen-huy-hoang-1708 |
 
 ## Ai làm phần nào
 
