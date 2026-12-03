@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Preclass Product Metrics Dashboard · Nhóm HandSome</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body { margin: 0; background: #F8FAFC; color: #0F172A; padding: 24px; }
+  .container { max-width: 1360px; margin: 0 auto; }
+  .header { background: #0F172A; color: #fff; padding: 22px 28px; border-radius: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .header h1 { margin: 0; font-size: 22px; }
+  .header p { margin: 6px 0 0; color: #CBD5E1; font-size: 13px; }
+  .header .q { background: #1E293B; border-left: 3px solid #60A5FA; padding: 10px 14px; border-radius: 8px; font-size: 13px; color: #93C5FD; max-width: 420px; }
+  h2.sec { font-size: 14px; letter-spacing: 0.4px; color: #0F172A; margin: 24px 0 12px; text-transform: uppercase; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 14px; }
+  .card { background: #fff; border: 1px solid #E2E8F0; border-radius: 12px; padding: 16px 18px; border-left: 5px solid #2563EB; box-shadow: 0 1px 2px rgba(15,23,42,0.04); }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; margin-bottom: 6px; }
+  .card h3 { margin: 2px 0 6px; font-size: 15px; }
+  .val-row { display: flex; align-items: baseline; gap: 10px; margin: 4px 0 8px; }
+  .val { font-size: 30px; font-weight: 800; }
+  .sub { font-size: 12.5px; color: #475569; font-weight: 600; }
+  .def { font-size: 12.5px; color: #475569; margin: 0 0 6px; line-height: 1.4; }
+  .cmp { font-size: 12px; color: #0F172A; font-weight: 600; margin: 0; }
+  .chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 16px; }
+  .chart-card { background: #fff; border: 1px solid #E2E8F0; border-radius: 12px; padding: 16px; }
+  .chart-card h3 { margin: 0 0 4px; font-size: 15px; }
+  .chart-card p.meta { margin: 0 0 12px; font-size: 12px; color: #64748B; }
+  .part-c { margin-top: 20px; background: #F1F5F9; border: 1.5px dashed #94A3B8; border-radius: 12px; padding: 16px 20px; }
+  .part-c h3 { margin: 0 0 4px; font-size: 14px; }
+  .part-c p { margin: 0; font-size: 13px; color: #475569; }
+  footer { margin-top: 18px; font-size: 12px; color: #64748B; text-align: right; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div>
+      <h1>PRECLASS PRODUCT METRICS DASHBOARD · CHẶNG 2</h1>
+      <p>Dữ liệu đã tổng hợp sau lọc 80 tài khoản test/UAT/nội bộ (2.035 tài khoản · 673 người hoạt động · 16/09–30/11/2026) · Nhóm HandSome (Trung · Đức · Hoàng)</p>
+    </div>
+    <div class="q"><b>Câu hỏi sếp:</b> Sản phẩm có đang giúp người học hiểu bài trước buổi lớp không, và tính năng AI có đáng đầu tư tiếp không?</div>
+  </div>
+
+  <h2 class="sec">Phần A · Tổng quan cho sếp (6 thẻ KPI)</h2>
+  <div class="kpi-grid">
+    <div class="card" style="border-left-color:#0D9488">
+      <span class="tag" style="background:#DCFCE7;color:#166534">NORTH STAR · OUTCOME</span>
+      <h3>Tỷ lệ người học đạt Học thật</h3>
+      <div class="val-row"><span class="val" style="color:#0D9488">19.2%</span><span class="sub">(113 / 588 người hoạt động từ 06/10)</span></div>
+      <p class="def">Vừa xem hết ≥ 1 video (≥80% unique) vừa có ≥ 1 tin tự viết AI hoặc ≥ 1 ý Sổ hiểu bài.</p>
+      <p class="cmp">▸ K5 (AI20K L3–4): Tuần 1: 14,1% → Tuần 2: 23,2% → Tuần 3: 9,8%</p>
+    </div>
+    <div class="card" style="border-left-color:#2563EB">
+      <span class="tag" style="background:#DBEAFE;color:#1E40AF">CHỈ BÁO SỚM · ACTIVATION</span>
+      <h3>Kích hoạt trong 7 ngày đầu</h3>
+      <div class="val-row"><span class="val" style="color:#2563EB">42.0%</span><span class="sub">(213 / 507 người mới 06/10–23/11)</span></div>
+      <p class="def">Đạt ≥ 1 video xem hết (≥80%) hoặc ≥ 1 tin tự viết/ý sổ trong 7 ngày kể từ lần mở app đầu tiên.</p>
+      <p class="cmp">▸ Nhóm đạt giá trị W1 quay lại W2 gấp 2,2× nhóm chỉ lướt (65,2% vs 29,7%)</p>
+    </div>
+    <div class="card" style="border-left-color:#7C3AED">
+      <span class="tag" style="background:#EDE9FE;color:#5B21B6">RETENTION · OUTCOME</span>
+      <h3>Giữ chân Tuần 1 → Tuần 2 (K5 L3–4)</h3>
+      <div class="val-row"><span class="val" style="color:#7C3AED">44.4%</span><span class="sub">(176 / 396 người hoạt động Tuần 1)</span></div>
+      <p class="def">Quay lại có ít nhất 1 ngày hoạt động ở Tuần 2 (16–22/11), tính theo ngày (không theo phiên).</p>
+      <p class="cmp">▸ Quay lại Học thật ở W2: 24,5% (97/396) · Tính theo session_started tụt còn 26,3%</p>
+    </div>
+    <div class="card" style="border-left-color:#0284C7">
+      <span class="tag" style="background:#E0F2FE;color:#075985">VIDEO · OUTCOME</span>
+      <h3>Tỷ lệ xem hết video thật (≥80%)</h3>
+      <div class="val-row"><span class="val" style="color:#0284C7">42.6%</span><span class="sub">(2,088 / 4,897 cặp người × video)</span></div>
+      <p class="def">Tổng thời lượng đoạn duy nhất (gộp đoạn trùng) đạt ≥ 80% độ dài video.</p>
+      <p class="cmp">▸ Video &lt; 5p: 51,4% vs Video ≥ 5p: 20,9% (giảm 2,5×) · Rơi 44,4% trong 5% đầu</p>
+    </div>
+    <div class="card" style="border-left-color:#D97706">
+      <span class="tag" style="background:#FEF3C7;color:#92400E">TRỢ GIẢNG AI · ENGAGEMENT</span>
+      <h3>Người học tự viết hỏi/đáp AI</h3>
+      <div class="val-row"><span class="val" style="color:#D97706">29.6%</span><span class="sub">(174 / 587 người hoạt động từ 07/10)</span></div>
+      <p class="def">Gửi ≥ 1 tin tự gõ cho Snoop/bạn học AI (đã tách bỏ 25,8% tin do bấm nút tự điền).</p>
+      <p class="cmp">▸ Tính cả bấm nút: 34,8% (204/587) · Tỷ lệ đáp lại bạn học AI: 1,24% (202/16.265)</p>
+    </div>
+    <div class="card" style="border-left-color:#DC2626">
+      <span class="tag" style="background:#FEE2E2;color:#991B1B">SỔ HIỂU BÀI &amp; CANH CHỪNG</span>
+      <h3>Viết Sổ hiểu bài (từ 17/11)</h3>
+      <div class="val-row"><span class="val" style="color:#DC2626">8.0%</span><span class="sub">(25 / 313 người hoạt động từ 17/11)</span></div>
+      <p class="def">Mở tab 35,8% (112/313) → Viết ≥ 1 ý 8,0% → Sửa nhờ nhận xét lần 2: 64,0% (16/25).</p>
+      <p class="cmp">▸ Canh chừng: 3.1% video_ended ảo (&lt;50%) · 25.8% chat bấm nút · 49,0% có chuyển tab</p>
+    </div>
+  </div>
+
+  <h2 class="sec">Phần B · Phân tích sâu theo ba tính năng</h2>
+  <div class="chart-grid">
+    <div class="chart-card">
+      <h3>B1 · Video: Người học bỏ dở ở đoạn nào?</h3>
+      <p class="meta">Mẫu số: 4.897 cặp người × video có độ dài (đã gộp đoạn trùng)</p>
+      <canvas id="chartB1" height="240"></canvas>
+    </div>
+    <div class="chart-card">
+      <h3>B2 · Trợ giảng AI: Hỏi ở bài nào, phút thứ mấy?</h3>
+      <p class="meta">1.310 tin có tọa độ video (gom nhóm theo ngày học × nửa phút, tách tự viết vs bấm nút)</p>
+      <canvas id="chartB2" height="240"></canvas>
+    </div>
+    <div class="chart-card">
+      <h3>B3 · Sổ hiểu bài sau ra mắt (17/11–30/11)</h3>
+      <p class="meta">Số người duy nhất mỗi ngày · Mẫu số giai đoạn: 313 người hoạt động từ 17/11</p>
+      <canvas id="chartB3" height="240"></canvas>
+    </div>
+  </div>
+
+  <div class="part-c">
+    <h3>PHẦN C · PHÂN NHÓM NGƯỜI DÙNG (CẬP NHẬT SAU CHẶNG 4)</h3>
+    <p>Phân tầng 673 người học sạch theo Độ đều đặn × Mức học video × Mức chủ động AI × Sổ hiểu bài: Ghé qua · Học đều · Học chủ động (Pro user).</p>
+  </div>
+  <footer>File nguồn chỉ chứa bảng tổng hợp đã ẩn danh, không chứa dữ liệu gốc hay nội dung chữ của người học.</footer>
+</div>
+
+<script>
+const AGG = {"kpis": {"north_star_w1_both": 56, "north_star_w1_denom": 396, "north_star_overall_both": 113, "north_star_overall_denom": 588, "video_comp_pairs": 2088, "video_total_pairs": 4897, "activation_7d": 213, "activation_denom": 507, "w1_w2_ret_any": 176, "w1_denom": 396, "w1_val_w2_ret_any": 107, "w1_val_denom": 164, "w1_pas_w2_ret_any": 69, "w1_pas_denom": 232, "ai_self_users_1007": 174, "ai_any_users_1007": 204, "act_1007": 587, "nb_wrote_u": 25, "nb_opened_u": 112, "nb_rev2_u": 16, "act_1117": 313, "btn_ratio_pct": 25.8, "false_comp_n": 61, "ended_pairs_n": 1972}, "b1_dropoff": [{"pct": 0, "unique_n": 4897, "unique_pct": 100.0, "pos_n": 4897, "pos_pct": 100.0}, {"pct": 5, "unique_n": 2722, "unique_pct": 55.6, "pos_n": 2778, "pos_pct": 56.7}, {"pct": 10, "unique_n": 2609, "unique_pct": 53.3, "pos_n": 2706, "pos_pct": 55.3}, {"pct": 15, "unique_n": 2543, "unique_pct": 51.9, "pos_n": 2647, "pos_pct": 54.1}, {"pct": 20, "unique_n": 2471, "unique_pct": 50.5, "pos_n": 2589, "pos_pct": 52.9}, {"pct": 25, "unique_n": 2430, "unique_pct": 49.6, "pos_n": 2553, "pos_pct": 52.1}, {"pct": 30, "unique_n": 2388, "unique_pct": 48.8, "pos_n": 2523, "pos_pct": 51.5}, {"pct": 35, "unique_n": 2352, "unique_pct": 48.0, "pos_n": 2488, "pos_pct": 50.8}, {"pct": 40, "unique_n": 2318, "unique_pct": 47.3, "pos_n": 2458, "pos_pct": 50.2}, {"pct": 45, "unique_n": 2275, "unique_pct": 46.5, "pos_n": 2422, "pos_pct": 49.5}, {"pct": 50, "unique_n": 2245, "unique_pct": 45.8, "pos_n": 2389, "pos_pct": 48.8}, {"pct": 55, "unique_n": 2214, "unique_pct": 45.2, "pos_n": 2361, "pos_pct": 48.2}, {"pct": 60, "unique_n": 2187, "unique_pct": 44.7, "pos_n": 2343, "pos_pct": 47.8}, {"pct": 65, "unique_n": 2164, "unique_pct": 44.2, "pos_n": 2316, "pos_pct": 47.3}, {"pct": 70, "unique_n": 2137, "unique_pct": 43.6, "pos_n": 2293, "pos_pct": 46.8}, {"pct": 75, "unique_n": 2110, "unique_pct": 43.1, "pos_n": 2263, "pos_pct": 46.2}, {"pct": 80, "unique_n": 2088, "unique_pct": 42.6, "pos_n": 2235, "pos_pct": 45.6}, {"pct": 85, "unique_n": 2056, "unique_pct": 42.0, "pos_n": 2212, "pos_pct": 45.2}, {"pct": 90, "unique_n": 2026, "unique_pct": 41.4, "pos_n": 2172, "pos_pct": 44.4}, {"pct": 95, "unique_n": 1949, "unique_pct": 39.8, "pos_n": 2103, "pos_pct": 42.9}, {"pct": 100, "unique_n": 1847, "unique_pct": 37.7, "pos_n": 1971, "pos_pct": 40.2}], "b2_binned": [{"d": 1, "m": 0.0, "b": 0, "n": 78}, {"d": 1, "m": 0.0, "b": 1, "n": 1}, {"d": 1, "m": 0.5, "b": 0, "n": 9}, {"d": 1, "m": 1.0, "b": 0, "n": 7}, {"d": 1, "m": 1.0, "b": 1, "n": 4}, {"d": 1, "m": 1.5, "b": 0, "n": 15}, {"d": 1, "m": 2.0, "b": 0, "n": 31}, {"d": 1, "m": 2.0, "b": 1, "n": 30}, {"d": 1, "m": 2.5, "b": 0, "n": 6}, {"d": 1, "m": 2.5, "b": 1, "n": 1}, {"d": 1, "m": 3.0, "b": 0, "n": 28}, {"d": 1, "m": 3.0, "b": 1, "n": 16}, {"d": 1, "m": 3.5, "b": 0, "n": 27}, {"d": 1, "m": 3.5, "b": 1, "n": 26}, {"d": 1, "m": 4.0, "b": 0, "n": 7}, {"d": 1, "m": 4.0, "b": 1, "n": 17}, {"d": 1, "m": 4.5, "b": 0, "n": 8}, {"d": 1, "m": 4.5, "b": 1, "n": 1}, {"d": 1, "m": 5.0, "b": 0, "n": 14}, {"d": 1, "m": 5.5, "b": 0, "n": 11}, {"d": 1, "m": 5.5, "b": 1, "n": 27}, {"d": 1, "m": 6.0, "b": 0, "n": 21}, {"d": 1, "m": 6.0, "b": 1, "n": 19}, {"d": 2, "m": 0.0, "b": 0, "n": 15}, {"d": 2, "m": 0.5, "b": 0, "n": 4}, {"d": 2, "m": 1.0, "b": 0, "n": 6}, {"d": 2, "m": 2.0, "b": 0, "n": 5}, {"d": 2, "m": 2.0, "b": 1, "n": 1}, {"d": 2, "m": 2.5, "b": 0, "n": 11}, {"d": 2, "m": 2.5, "b": 1, "n": 5}, {"d": 2, "m": 3.0, "b": 0, "n": 11}, {"d": 2, "m": 3.0, "b": 1, "n": 23}, {"d": 2, "m": 3.5, "b": 0, "n": 2}, {"d": 2, "m": 3.5, "b": 1, "n": 5}, {"d": 2, "m": 4.0, "b": 0, "n": 3}, {"d": 2, "m": 5.0, "b": 0, "n": 10}, {"d": 2, "m": 5.5, "b": 0, "n": 1}, {"d": 2, "m": 6.0, "b": 0, "n": 11}, {"d": 2, "m": 6.0, "b": 1, "n": 10}, {"d": 3, "m": 0.0, "b": 0, "n": 9}, {"d": 3, "m": 0.0, "b": 1, "n": 6}, {"d": 3, "m": 0.5, "b": 0, "n": 8}, {"d": 3, "m": 1.0, "b": 0, "n": 10}, {"d": 3, "m": 1.5, "b": 0, "n": 6}, {"d": 3, "m": 1.5, "b": 1, "n": 2}, {"d": 3, "m": 2.0, "b": 0, "n": 13}, {"d": 3, "m": 2.5, "b": 0, "n": 13}, {"d": 3, "m": 2.5, "b": 1, "n": 14}, {"d": 3, "m": 3.0, "b": 0, "n": 10}, {"d": 3, "m": 3.0, "b": 1, "n": 31}, {"d": 3, "m": 3.5, "b": 0, "n": 11}, {"d": 3, "m": 3.5, "b": 1, "n": 6}, {"d": 4, "m": 0.0, "b": 0, "n": 29}, {"d": 4, "m": 0.5, "b": 0, "n": 2}, {"d": 4, "m": 1.0, "b": 0, "n": 11}, {"d": 4, "m": 1.5, "b": 0, "n": 8}, {"d": 4, "m": 1.5, "b": 1, "n": 3}, {"d": 4, "m": 2.0, "b": 0, "n": 5}, {"d": 4, "m": 2.5, "b": 0, "n": 11}, {"d": 4, "m": 2.5, "b": 1, "n": 18}, {"d": 4, "m": 3.0, "b": 0, "n": 19}, {"d": 4, "m": 3.0, "b": 1, "n": 18}, {"d": 4, "m": 3.5, "b": 0, "n": 5}, {"d": 4, "m": 3.5, "b": 1, "n": 1}, {"d": 4, "m": 4.0, "b": 0, "n": 7}, {"d": 4, "m": 4.0, "b": 1, "n": 9}, {"d": 5, "m": 0.0, "b": 0, "n": 9}, {"d": 5, "m": 0.5, "b": 0, "n": 2}, {"d": 5, "m": 1.0, "b": 0, "n": 1}, {"d": 5, "m": 1.5, "b": 0, "n": 5}, {"d": 5, "m": 1.5, "b": 1, "n": 1}, {"d": 5, "m": 2.0, "b": 0, "n": 2}, {"d": 5, "m": 2.0, "b": 1, "n": 1}, {"d": 5, "m": 2.5, "b": 0, "n": 4}, {"d": 5, "m": 2.5, "b": 1, "n": 4}, {"d": 5, "m": 3.0, "b": 0, "n": 5}, {"d": 5, "m": 3.0, "b": 1, "n": 8}, {"d": 5, "m": 3.5, "b": 0, "n": 3}, {"d": 5, "m": 3.5, "b": 1, "n": 19}, {"d": 5, "m": 4.5, "b": 0, "n": 6}, {"d": 5, "m": 4.5, "b": 1, "n": 8}, {"d": 6, "m": 0.0, "b": 0, "n": 13}, {"d": 6, "m": 0.5, "b": 0, "n": 1}, {"d": 6, "m": 1.5, "b": 0, "n": 3}, {"d": 6, "m": 2.0, "b": 0, "n": 2}, {"d": 6, "m": 2.5, "b": 1, "n": 3}, {"d": 6, "m": 3.0, "b": 1, "n": 4}, {"d": 6, "m": 3.5, "b": 0, "n": 4}, {"d": 6, "m": 3.5, "b": 1, "n": 1}, {"d": 6, "m": 5.0, "b": 0, "n": 6}, {"d": 6, "m": 5.0, "b": 1, "n": 7}, {"d": 7, "m": 0.0, "b": 0, "n": 18}, {"d": 7, "m": 0.5, "b": 0, "n": 3}, {"d": 7, "m": 1.5, "b": 0, "n": 1}, {"d": 7, "m": 2.0, "b": 0, "n": 1}, {"d": 7, "m": 2.0, "b": 1, "n": 3}, {"d": 7, "m": 2.5, "b": 0, "n": 2}, {"d": 7, "m": 2.5, "b": 1, "n": 12}, {"d": 7, "m": 3.0, "b": 0, "n": 3}, {"d": 7, "m": 3.0, "b": 1, "n": 14}, {"d": 7, "m": 3.5, "b": 0, "n": 1}, {"d": 7, "m": 3.5, "b": 1, "n": 13}, {"d": 7, "m": 4.0, "b": 0, "n": 5}, {"d": 7, "m": 4.0, "b": 1, "n": 1}, {"d": 7, "m": 5.0, "b": 0, "n": 5}, {"d": 7, "m": 5.0, "b": 1, "n": 5}, {"d": 8, "m": 0.0, "b": 0, "n": 10}, {"d": 8, "m": 0.5, "b": 0, "n": 1}, {"d": 8, "m": 1.0, "b": 0, "n": 3}, {"d": 8, "m": 1.5, "b": 0, "n": 2}, {"d": 8, "m": 2.0, "b": 0, "n": 1}, {"d": 8, "m": 2.0, "b": 1, "n": 2}, {"d": 8, "m": 2.5, "b": 0, "n": 5}, {"d": 8, "m": 2.5, "b": 1, "n": 12}, {"d": 8, "m": 3.0, "b": 0, "n": 7}, {"d": 8, "m": 3.0, "b": 1, "n": 12}, {"d": 8, "m": 3.5, "b": 0, "n": 4}, {"d": 8, "m": 3.5, "b": 1, "n": 10}, {"d": 8, "m": 4.5, "b": 0, "n": 3}, {"d": 8, "m": 4.5, "b": 1, "n": 12}, {"d": 9, "m": 0.0, "b": 0, "n": 10}, {"d": 9, "m": 0.5, "b": 0, "n": 2}, {"d": 9, "m": 1.0, "b": 0, "n": 3}, {"d": 9, "m": 1.5, "b": 0, "n": 8}, {"d": 9, "m": 2.0, "b": 0, "n": 1}, {"d": 9, "m": 2.5, "b": 0, "n": 2}, {"d": 9, "m": 2.5, "b": 1, "n": 1}, {"d": 9, "m": 3.0, "b": 0, "n": 6}, {"d": 9, "m": 3.5, "b": 0, "n": 16}, {"d": 9, "m": 3.5, "b": 1, "n": 6}, {"d": 9, "m": 4.0, "b": 0, "n": 4}, {"d": 9, "m": 4.0, "b": 1, "n": 5}, {"d": 10, "m": 1.0, "b": 0, "n": 1}, {"d": 10, "m": 1.5, "b": 0, "n": 1}, {"d": 10, "m": 2.5, "b": 0, "n": 1}, {"d": 10, "m": 3.0, "b": 1, "n": 1}, {"d": 10, "m": 3.5, "b": 1, "n": 1}, {"d": 11, "m": 0.0, "b": 0, "n": 1}, {"d": 11, "m": 1.0, "b": 0, "n": 1}, {"d": 11, "m": 2.5, "b": 0, "n": 2}, {"d": 11, "m": 2.5, "b": 1, "n": 1}, {"d": 11, "m": 3.0, "b": 0, "n": 1}, {"d": 11, "m": 3.0, "b": 1, "n": 2}, {"d": 11, "m": 3.5, "b": 1, "n": 2}, {"d": 11, "m": 4.0, "b": 0, "n": 3}, {"d": 11, "m": 4.0, "b": 1, "n": 1}, {"d": 12, "m": 0.0, "b": 0, "n": 1}, {"d": 13, "m": 0.0, "b": 0, "n": 3}, {"d": 13, "m": 0.5, "b": 0, "n": 1}, {"d": 13, "m": 1.0, "b": 0, "n": 4}, {"d": 13, "m": 1.5, "b": 0, "n": 1}, {"d": 13, "m": 2.0, "b": 0, "n": 3}, {"d": 13, "m": 3.5, "b": 0, "n": 1}, {"d": 13, "m": 3.5, "b": 1, "n": 1}, {"d": 13, "m": 4.0, "b": 0, "n": 4}, {"d": 13, "m": 4.0, "b": 1, "n": 2}, {"d": 14, "m": 0.0, "b": 0, "n": 5}, {"d": 14, "m": 0.5, "b": 0, "n": 6}, {"d": 14, "m": 1.0, "b": 0, "n": 2}, {"d": 14, "m": 1.5, "b": 0, "n": 3}, {"d": 14, "m": 2.0, "b": 0, "n": 4}, {"d": 14, "m": 2.5, "b": 0, "n": 11}, {"d": 14, "m": 2.5, "b": 1, "n": 1}, {"d": 14, "m": 3.0, "b": 0, "n": 6}, {"d": 14, "m": 3.0, "b": 1, "n": 2}, {"d": 14, "m": 3.5, "b": 0, "n": 7}, {"d": 14, "m": 4.0, "b": 0, "n": 2}, {"d": 14, "m": 4.5, "b": 0, "n": 7}, {"d": 14, "m": 4.5, "b": 1, "n": 1}, {"d": 15, "m": 0.0, "b": 0, "n": 3}, {"d": 15, "m": 0.5, "b": 0, "n": 3}, {"d": 15, "m": 1.0, "b": 0, "n": 1}, {"d": 15, "m": 2.0, "b": 1, "n": 1}, {"d": 15, "m": 2.5, "b": 0, "n": 1}, {"d": 15, "m": 2.5, "b": 1, "n": 1}, {"d": 15, "m": 3.0, "b": 0, "n": 1}, {"d": 26, "m": 0.0, "b": 0, "n": 5}, {"d": 26, "m": 1.5, "b": 0, "n": 2}, {"d": 26, "m": 2.0, "b": 0, "n": 3}, {"d": 26, "m": 2.5, "b": 0, "n": 19}, {"d": 26, "m": 3.0, "b": 0, "n": 1}, {"d": 26, "m": 5.0, "b": 0, "n": 2}, {"d": 27, "m": 1.0, "b": 0, "n": 1}], "b3_notebook_daily": [{"date": "2026-11-17", "opened": 9, "wrote": 3, "revised": 0}, {"date": "2026-11-18", "opened": 10, "wrote": 1, "revised": 0}, {"date": "2026-11-19", "opened": 8, "wrote": 1, "revised": 1}, {"date": "2026-11-20", "opened": 7, "wrote": 1, "revised": 0}, {"date": "2026-11-21", "opened": 4, "wrote": 0, "revised": 0}, {"date": "2026-11-22", "opened": 7, "wrote": 2, "revised": 1}, {"date": "2026-11-23", "opened": 9, "wrote": 1, "revised": 0}, {"date": "2026-11-24", "opened": 5, "wrote": 1, "revised": 1}, {"date": "2026-11-25", "opened": 8, "wrote": 2, "revised": 2}, {"date": "2026-11-26", "opened": 8, "wrote": 4, "revised": 3}, {"date": "2026-11-27", "opened": 44, "wrote": 9, "revised": 7}, {"date": "2026-11-28", "opened": 11, "wrote": 0, "revised": 0}, {"date": "2026-11-29", "opened": 7, "wrote": 1, "revised": 1}, {"date": "2026-11-30", "opened": 6, "wrote": 2, "revised": 1}], "weekly_k5": [{"week": "W0", "active": 60, "vid80": 21, "both": 9}, {"week": "W1", "active": 396, "vid80": 136, "both": 56}, {"week": "W2", "active": 198, "vid80": 96, "both": 46}, {"week": "W3", "active": 264, "vid80": 52, "both": 26}], "length_buckets": [{"label": "< 5 phút", "pairs": 3489, "comp_pct": 51.4}, {"label": "5–10 phút", "pairs": 1276, "comp_pct": 22.0}, {"label": "10–15 phút", "pairs": 123, "comp_pct": 9.8}, {"label": "> 15 phút", "pairs": 9, "comp_pct": 11.1}]};
+
+// B1
+new Chart(document.getElementById('chartB1'), {
+  type: 'line',
+  data: {
+    labels: AGG.b1_dropoff.map(r => r.pct + '%'),
+    datasets: [
+      { label: 'Độ phủ unique ≥ X% (chính)', data: AGG.b1_dropoff.map(r => r.unique_pct), borderColor: '#2563EB', backgroundColor: 'rgba(37,99,235,0.12)', fill: true, tension: 0.2 },
+      { label: 'Chạm mốc X% (gồm tua)', data: AGG.b1_dropoff.map(r => r.pos_pct), borderColor: '#64748B', borderDash: [5,5], fill: false, tension: 0.2 }
+    ]
+  },
+  options: { scales: { y: { min: 0, max: 105, title: { display: true, text: '% cặp người × video' } } } }
+});
+
+// B2 Bubble chart (binned counts)
+const selfPts = AGG.b2_binned.filter(p => p.b === 0).map(p => ({ x: p.m, y: p.d, r: Math.min(3 + Math.sqrt(p.n)*2.2, 14), n: p.n }));
+const btnPts = AGG.b2_binned.filter(p => p.b === 1).map(p => ({ x: p.m, y: p.d, r: Math.min(3 + Math.sqrt(p.n)*2.2, 14), n: p.n }));
+new Chart(document.getElementById('chartB2'), {
+  type: 'bubble',
+  data: {
+    datasets: [
+      { label: 'Tin tự viết', data: selfPts, backgroundColor: 'rgba(37,99,235,0.55)' },
+      { label: 'Tin bấm nút tự điền', data: btnPts, backgroundColor: 'rgba(217,119,6,0.65)' }
+    ]
+  },
+  options: {
+    scales: {
+      x: { min: 0, max: 7, title: { display: true, text: 'Vị trí trong video (phút)' } },
+      y: { title: { display: true, text: 'Ngày học (ngay_hoc)' } }
+    },
+    plugins: { tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: Ngày ${ctx.raw.y}, phút ${ctx.raw.x} (${ctx.raw.n} tin)` } } }
+  }
+});
+
+// B3
+new Chart(document.getElementById('chartB3'), {
+  type: 'bar',
+  data: {
+    labels: AGG.b3_notebook_daily.map(r => r.date.slice(8) + '/' + r.date.slice(5,7)),
+    datasets: [
+      { label: 'Mở tab Sổ', data: AGG.b3_notebook_daily.map(r => r.opened), backgroundColor: '#93C5FD' },
+      { label: 'Viết ≥ 1 ý', data: AGG.b3_notebook_daily.map(r => r.wrote), backgroundColor: '#2563EB' },
+      { type: 'line', label: 'Sửa nhờ NX lần ≥ 2', data: AGG.b3_notebook_daily.map(r => r.revised), borderColor: '#DC2626', backgroundColor: '#DC2626', tension: 0.2 }
+    ]
+  },
+  options: { scales: { y: { beginAtZero: true, title: { display: true, text: 'Số người duy nhất' } } } }
+});
+</script>
+</body>
+</html>
