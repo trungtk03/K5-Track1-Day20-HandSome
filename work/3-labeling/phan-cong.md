@@ -38,28 +38,28 @@
 ## Việc của từng người (tóm tắt)
 
 **Trung**
-- [ ] Pha 1: gắn tay 30 tin → `nhan_nguoi_1`
-- [ ] Chốt danh sách lọc tài khoản, gửi cho Đức và Hoàng
-- [ ] Soát pha 4, đưa biểu đồ pha 6 lên dashboard
+- [x] Pha 1: gắn tay 30 tin → `nhan_nguoi_1`
+- [x] Chốt danh sách lọc tài khoản, gửi cho Đức và Hoàng
+- [x] Soát pha 4, đưa biểu đồ pha 6 lên dashboard
 
 **Đức**
-- [ ] Pha 1: gắn tay 30 tin → `nhan_nguoi_2`
-- [ ] Pha 3a: bộ nhãn B → `codebook-B.md`
-- [ ] Pha 4: phân tích 3 tin model gắn sai, bảng nhầm lẫn
-- [ ] Pha 6: phân bố nhãn, biểu đồ, kiểm giả thuyết
+- [x] Pha 1: gắn tay 30 tin → `nhan_nguoi_2`
+- [x] Pha 3a: bộ nhãn B → `codebook-B.md`
+- [x] Pha 4: phân tích 3 tin model gắn sai, bảng nhầm lẫn
+- [x] Pha 6: phân bố nhãn, biểu đồ, kiểm giả thuyết
 
 **Hoàng**
-- [ ] Pha 1: gắn tay 30 tin → `nhan_nguoi_3`
-- [ ] Pha 2: gộp, tính độ khớp, dẫn buổi chốt nhãn → `hand-labels.csv`
-- [ ] Pha 3b: prompt v1, lấy mẫu 300 tin
-- [ ] Pha 4–5: chạy model, prompt v2 → `prompt.md`, `labels.csv`
+- [x] Pha 1: gắn tay 30 tin → `nhan_nguoi_3`
+- [x] Pha 2: gộp, tính độ khớp, dẫn buổi chốt nhãn → `hand-labels.csv`
+- [x] Pha 3b: prompt v1, lấy mẫu 300 tin
+- [x] Pha 4–5: chạy model, prompt v2 → `prompt.md`, `labels.csv`
 
 ## Checklist Gate 3 trước khi nộp
 
-- [ ] 30 nhãn tay của **cả ba người** + số khớp người–người
-- [ ] Bộ nhãn B có 5–8 nhãn, mỗi nhãn đủ định nghĩa, 2 ví dụ, 1 trường hợp dễ nhầm
-- [ ] Số khớp model với nhãn chốt **trước và sau** khi sửa prompt
-- [ ] Bảng nhầm lẫn
-- [ ] 3 tin model gắn sai kèm lý do
-- [ ] Ghi rõ phạm vi chạy (300 tin, hạt giống, đã lọc gì) và **tên model**
-- [ ] Không file nào trong `work/` chứa chữ dài của người học
+- [x] 30 nhãn tay của **cả ba người** + số khớp người–người
+- [x] Bộ nhãn B có 5–8 nhãn, mỗi nhãn đủ định nghĩa, 2 ví dụ, 1 trường hợp dễ nhầm
+- [x] Số khớp model với nhãn chốt **trước và sau** khi sửa prompt
+- [x] Bảng nhầm lẫn
+- [x] 3 tin model gắn sai kèm lý do
+- [x] Ghi rõ phạm vi chạy (300 tin, hạt giống, đã lọc gì) và **tên model**
+- [x] Không file nào trong `work/` chứa chữ dài của người học

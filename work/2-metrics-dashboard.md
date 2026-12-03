@@ -136,7 +136,7 @@ Nhóm chạy một phiên AI độc lập (chỉ được đọc thư mục `dat
 
 **Ảnh dashboard:** [`dashboard/dashboard.png`](./dashboard/dashboard.png) · **Nguồn (chỉ chứa bảng đã tổng hợp):** [`dashboard/dashboard.html`](./dashboard/dashboard.html)
 
-![Dashboard Preclass - Chặng 2](./dashboard/dashboard.png)
+![Dashboard Preclass - Hoàn chỉnh (Chặng 2–4)](./dashboard/dashboard.png)
 
 ### A. Tổng quan (tối đa 6 thẻ)
 
@@ -146,16 +146,26 @@ Nhóm chạy một phiên AI độc lập (chỉ được đọc thư mục `dat
 | 2. Kích hoạt trong 7 ngày đầu *(Activation)* | **42,0%** (`213 / 507`) | Đạt ≥ 1 video ≥ 80% hoặc ≥ 1 tin tự viết / ý sổ trong 7 ngày từ lần đầu dùng app | `507` người học sạch có ngày đầu trong 06/10–23/11 | **Outcome** *(chỉ báo sớm)* |
 | 3. Giữ chân Tuần 1 → Tuần 2 *(Retention K5 L3–4)* | **44,4%** (`176 / 396`) · Học thật W2: **24,5%** (`97 / 396`) | Quay lại có ≥ 1 ngày hoạt động ở Tuần 2 (16–22/11), tính theo ngày (không theo phiên) | `396` người `AI20K Level 3-4` sạch hoạt động ở Tuần 1 (09–15/11) | **Outcome** |
 | 4. Tỷ lệ xem hết video thật *(Xem video)* | **42,6%** (`2.088 / 4.897`) · Video `< 5p`: `51,4%` vs `≥ 5p`: `20,9%` | Tổng thời lượng đoạn duy nhất (gộp trùng) đạt ≥ 80% độ dài video | `4.897` cặp `(người × video)` sạch có `do_dai_giay` | **Outcome** |
-| 5. Người học tự viết hỏi/đáp AI *(Trợ giảng AI)* | **29,6%** (`174 / 587`) · Tính cả bấm nút: `34,8%` (`204 / 587`) | Gửi ≥ 1 tin **tự viết** cho Snoop hoặc bạn học AI (đã tách 25,8% tin bấm nút tự điền) | `587` người học sạch hoạt động từ 07/10 (mốc đủ 4 file chính) | **Output có lọc** *(nối độ sâu Chặng 3)* |
+| 5. Người học tự viết hỏi/đáp AI *(Trợ giảng AI)* | **29,6%** (`174 / 587`) · Tính cả bấm nút: `34,8%` (`204 / 587`) · Chặng 3: chỉ **37,3%** tin đạt chủ động trở lên (**14,0%** đào sâu/kiến tạo) | Gửi ≥ 1 tin **tự viết** (không tính `bam_nut`/nghi chép **35,3%** và `coc_loc`/`ngoai_bai` **19,7%** theo Chặng 3) | `587` người học sạch hoạt động từ 07/10 (mốc đủ 4 file chính) | **Output có lọc** *(kèm độ sâu Chặng 3)* |
 | 6. Viết Sổ hiểu bài & Canh chừng *(Sổ + Guardrail)* | **8,0%** viết sổ (`25 / 313`) · Sửa lần 2: **64,0%** (`16 / 25`) | Mở tab `35,8%` → Viết ≥ 1 ý `8,0%` → Sửa nhờ Snoop nhận xét lần ≥ 2 `64,0%`. Canh chừng: `3,1%` `video_ended` ảo, `25,8%` bấm nút, `49,0%` chuyển tab | `313` người học sạch hoạt động từ 17/11 (ngày Sổ ra mắt) | **Output** (viết) · **Outcome** (sửa lần 2) · **Guardrail** |
 
 ### B. Theo tính năng
 - **B1 · Video (*Người học bỏ dở ở đoạn nào?*):** Đường sống sót theo % độ dài video (`n = 4.897` cặp) rơi thẳng đứng từ **100%** xuống **55,6%** ngay trong **5% đầu tiên** (mất 44,4% cặp mở ra rồi thoát hoặc không xem), sau đó đi rất phẳng từ mốc **10%** (`53,3%`) tới **80%** (`42,6%`) — nghĩa là **80,0% số cặp đã vượt qua 10% đầu sẽ xem hết tới 80%**. Phân theo độ dài: video `< 5 phút` đạt **51,4%** (`1.794/3.489`), video `5–10 phút` tụt còn **22,0%** (`281/1.276`), video `10–15 phút` chỉ còn **9,8%** (`12/123`).
 - **B2 · Trợ giảng AI (*Người học hỏi AI ở bài nào, phút thứ mấy?*):** Biểu đồ chấm (`1.310 / 2.027` tin sạch có tọa độ video, tách màu xanh = `835` tin tự viết và cam = `475` tin bấm nút) cho thấy tin hỏi dồn cực mạnh vào **Ngày 4 (`489` tin)** và **Ngày 1 (`486` tin)** — riêng 2 ngày này chiếm **48,1% tổng tin chat**. Về vị trí, **83,2% (`1.090 / 1.310`)** tin có tọa độ rơi vào **phút 0–3** (cao nhất phút 3: `351` tin, phút 2: `299` tin, phút 0: `286` tin). Bạn học AI tự lên tiếng `16.265` lượt (`06`) nhưng chỉ nhận `202` lượt đáp lại (`1,24%`).
-- **B3 · Sổ hiểu bài (*Từ ngày ra mắt 17/11, ai mở, ai viết, ai sửa lại?*):** Trong 10 ngày đầu (`17–26/11`), chỉ 4–10 người mở/ngày và 0–4 người viết/ngày. Ngày **27/11** vọt lên **44 người mở · 9 người viết · 7 người sửa lần ≥ 2** (trùng khớp đợt ôn Ngày 1), rồi tụt về 6–11 người mở/ngày vào 28–30/11. Tính cả giai đoạn, tỷ lệ chuyển đổi từ mở → viết chỉ **22,3% (`25/112`)**, nhưng ai đã viết thì tới **64,0% (`16/25`)** sửa lại và nhờ Snoop nhận xét lần 2.
+- **B3 · Trợ giảng AI — Độ sâu ICAP & Nhu cầu (bổ sung từ Chặng 3, `n = 300` tin sạch):** **62,7%** tin ở Mức 0–1 (`bam_nut` gồm nghi chép 35,3% · `coc_loc` 11,3% · `ngoai_bai` 8,3% · `dap_ngan` 7,7%); chỉ **37,3%** đạt Chủ động trở lên (`tu_hoi` 23,3%) và **14,0%** thực sự Đào sâu/Kiến tạo (`hoi_sau` 9,7% · `neu_y_rieng` 4,3%). Về nhu cầu (Bộ B), gần nửa là **Hiểu khái niệm (46,3%)**, kế đến **Không về học (19,7%)**, **Làm quiz/lab (12,7%)**, **Thảo luận bạn học AI (11,0%)** — xem chi tiết tại [`3-labeling/agreement.md`](3-labeling/agreement.md).
+- **B4 · Sổ hiểu bài (*Từ ngày ra mắt 17/11, ai mở, ai viết, ai sửa lại?*):** Trong 10 ngày đầu (`17–26/11`), chỉ 4–10 người mở/ngày và 0–4 người viết/ngày. Ngày **27/11** vọt lên **44 người mở · 9 người viết · 7 người sửa lần ≥ 2** (trùng khớp đợt ôn Ngày 1), rồi tụt về 6–11 người mở/ngày vào 28–30/11. Tính cả giai đoạn, tỷ lệ chuyển đổi từ mở → viết chỉ **22,3% (`25/112`)**, nhưng ai đã viết thì tới **64,0% (`16/25`)** sửa lại và nhờ Snoop nhận xét lần 2.
 
-### C. Phân nhóm người dùng (điền ở Chặng 4)
-*(Khung đã để sẵn ở chân dashboard; sẽ cập nhật số liệu phân nhóm Ghé qua · Học đều · Học chủ động / Pro user sau khi hoàn thành Chặng 4.)*
+### C. Phân nhóm người dùng (cập nhật từ Chặng 4 · `n = 673` người hoạt động sạch)
+
+Phân tầng theo **2 trục hành vi không dùng video** (số ngày hoạt động dương lịch × mức chủ động AI/Sổ đã tách bấm nút) để so sánh video hoàn toàn không vòng lặp — chi tiết và chân dung 4 Pro user xem tại [`4-segments.md`](4-segments.md):
+
+| Nhóm (`n`, % trên 673 người hoạt động) | TB ngày HĐ | Xem hết cặp video ≥ 80% *(không vòng lặp)* | TB video ≥ 80% | TB tin tự viết · % reply AI | Viết Sổ hiểu bài *(HĐ từ 17/11, `n = 313`)* |
+|---|---:|---:|---:|---|---:|
+| **Ghé qua** (`377` · **56,0%**) | `1,3` | **10,6%** | `0,3` | `1,4` tin · `5,6%` reply | **7,3%** (`6/82`) |
+| **Học đều** (`243` · **36,1%**) | `5,1` | **47,6%** | `5,3` | `1,1` tin · `5,8%` reply | **5,4%** (`10/186`) |
+| **Học chủ động / Pro user** (`53` · **7,9%**) | `7,6` | **63,5%** | `12,9` | `13,6` tin · **49,1%** reply | **20,0%** (`9/45`, `7/9` sửa lần 2) |
+
+*(Kiểm định định tính 4 Pro user thật lớp `AI20K Level 3-4`: **3/4 sâu thật** với `17,6%–38,5%` tin Mức 3–4, **1/4 nhắn nhiều nhưng nông** [`HV2F457E`, chỉ xem `4/17` video, `46,9%` ngoài bài/hành chính]; đồng thời phát hiện **6/20 = 30%** câu AI trả lời Pro user bị lỗi khóa ngữ cảnh quiz hoặc cắt grounding quá hẹp theo mốc giây.)*
 
 ### Ba insight
 
