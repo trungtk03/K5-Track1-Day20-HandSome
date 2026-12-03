@@ -2,8 +2,8 @@
 
 | | Họ tên | GitHub |
 |---|---|---|
-| Người 1 | | |
-| Người 2 | | |
+| Người 1 | Nguyễn Hoàng Trung | trungtk03 |
+| Người 2 | Trương Anh Đức | TADIZB  |
 
 ## Ai làm phần nào
 
