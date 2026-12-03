@@ -25,7 +25,9 @@
 | **Model Prompt v1** với nhãn chốt | **25 / 30 (83,3%)** | 14 / 15 (93,3%) | **11 / 15 (73,3%)** |
 | **Model Prompt v2** với nhãn chốt | **29 / 30 (96,7%)** | 15 / 15 (100,0%) | **14 / 15 (93,3%)** *(+20,0 điểm %)* |
 
-> **Nhận xét chất lượng eval:** Trên tập kiểm chứng độc lập `stt 16–30` (không hề nhìn vào khi sửa Prompt v2), độ khớp tăng từ **11/15 (73,3%)** lên **14/15 (93,3%)**, vượt mức khớp tay ban đầu giữa các thành viên (83,3%–90,0%). Kết quả cho thấy các điểm lệch ban đầu phần lớn xuất phát từ **mô tả chưa đủ tường minh ở Luật 3 và Luật 10** hơn là năng lực model.
+> **Nhận xét chất lượng eval:** Trên tập kiểm chứng độc lập `stt 16–30` (không xem **lỗi của model** ở nửa này khi sửa Prompt v2), độ khớp tăng từ **11/15 (73,3%)** lên **14/15 (93,3%)**, vượt mức khớp tay ban đầu giữa các thành viên (83,3%–90,0%). Kết quả cho thấy các điểm lệch ban đầu phần lớn xuất phát từ **mô tả chưa đủ tường minh ở Luật 3 và Luật 10** hơn là năng lực model.
+
+> **Tự phản biện · rò rỉ một phần từ Pha 2:** Luật 10 trong Prompt v2 được làm rõ nhờ buổi chốt nhãn người–người, mà 4 tin gây lệch ở buổi đó (`T01544`, `T01075`, `T01068`, `T02188`) **đều nằm ở nửa kiểm chứng `stt 16–30`**. Vì vậy mức tăng `73,3% → 93,3%` không hoàn toàn "sạch". Bỏ 4 tin này, phần thật sự độc lập còn **11 tin**: Prompt v1 khớp **11/11**, Prompt v2 khớp **10/11** (sai `T01301`). Tức trên phần sạch, v2 **không tốt hơn** v1; toàn bộ mức tăng đến từ Luật 10. Kết luận nhóm giữ: v2 sửa đúng lỗi hệ thống của Luật 10 (bằng chứng: 4/4 ca nghi chép và 23/31 ca trên mẫu 300 trùng nguyên văn câu slide), nhưng **không dùng 93,3% như bằng chứng model tổng quát tốt hơn**. Muốn đo sạch cần gắn tay thêm một lô mới chưa ai thấy.
 
 ## 2. Bảng nhầm lẫn (Prompt v1): hàng là nhãn chốt, cột là nhãn model
 
@@ -66,6 +68,8 @@
 | 4 · Kiến tạo | `neu_y_rieng` | 13 | 4,3% | |
 
 > **Kiểm chéo độ tin cậy của Luật 10 trên mẫu 300:** Trong `31` tin được model đánh dấu `bam_nut (nghi chép)`, đối chiếu trực tiếp với kho câu nút bấm trong `05_tutor_chat.csv` xác nhận **23/31 trùng nguyên văn 100%** với câu gợi ý slide, số còn lại gồm cả tin chép nguyên lời bạn học AI (`T00235`) và câu hỏi chuẩn đề mục slide (`T01236`, `T02192`). Ngoài ra phát hiện 1 ca biên thú vị là `T00844`: người học bấm nút slide rồi **tự gõ thêm câu hỏi của riêng mình** ở cuối, nên model xếp vào `tu_hoi` thay vì `bam_nut`.
+>
+> **Độ nhạy của tỷ lệ bị động:** `bam_nut` = `106/300 (35,3%)` gồm `75` tin có tiền tố nút + `31` tin nghi chép. Chỉ tính nút app: `75/300 = 25,0%`; nút + nghi chép đã đối chiếu trùng nguyên văn: `98/300 = 32,7%`. Kể cả trường hợp xấu nhất (cả 31 tin nghi chép thực ra là tự gõ → `tu_hoi`), Mức 3–4 vẫn là `14,0%` nên kết luận "ít tin đào sâu/kiến tạo" không đổi.
 
 ### Bộ nhãn B · Nhu cầu của người học (`n = 300` tin sạch, `khac` = 0%)
 
@@ -94,4 +98,4 @@
   - **KHÔNG tính `coc_loc` + `ngoai_bai` (`19,7%`)** vào lượt dùng Trợ giảng AI vì không mang nhu cầu học tập.
   - **KHÔNG gộp `bam_nut` (`35,3%` gồm nút app & nghi chép slide)** vào chỉ số *"chủ động dùng AI"* — chỉ tách theo dõi riêng như kênh ma sát thấp / chỉ số canh chừng.
   - Thẻ KPI Phần A giữ định nghĩa **người học tự viết (`29,6%` = 174/587 từ 07/10)** và bổ sung ngay số chất lượng từ Chặng 3: chỉ **37,3%** tin đạt mức chủ động trở lên (`tu_hoi` + `hoi_sau` + `neu_y_rieng`) và **14,0%** thực sự đào sâu/kiến tạo (`hoi_sau` + `neu_y_rieng`).
-  - Đã đưa biểu đồ **B4 · Mức chủ động & Nhu cầu chat AI (Chặng 3, n = 300)** lên [`../dashboard/dashboard.png`](../dashboard/dashboard.png) và [`../dashboard/dashboard.html`](../dashboard/dashboard.html).
+  - Đã đưa biểu đồ **B3 · Mức chủ động & Nhu cầu chat AI (Chặng 3, n = 300)** lên [`../dashboard/dashboard.png`](../dashboard/dashboard.png) và [`../dashboard/dashboard.html`](../dashboard/dashboard.html).

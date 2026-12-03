@@ -14,7 +14,7 @@
 | Chặng 2 · Bộ metric | Trung | Đức & Hoàng |
 | Chặng 2 · Tính từ data, ngã rẽ | Trung | Đức & Hoàng |
 | Chặng 2 · Dashboard (Phần A, B) | Trung | Đức & Hoàng |
-| Chặng 3 · Gắn tay 30 tin | Trung & Đức (gắn độc lập), Hoàng hỗ trợ soát luật & chốt | Cả ba |
+| Chặng 3 · Gắn tay 30 tin | Cả ba gắn độc lập (Trung · Đức · Hoàng); Hoàng gộp, tính độ khớp & dẫn buổi chốt | Cả ba |
 | Chặng 3 · Bộ nhãn B, chạy model, độ khớp | Đức & Hoàng | Trung |
 | Chặng 4 · Phân nhóm, pro user | Cả ba (phân nhóm chung; chia đọc 4 pro user) | Cả ba |
 | Chặng 4 · Trả lời sếp | Cả ba (Trung soạn thảo, Đức & Hoàng phản biện) | Cả ba |
