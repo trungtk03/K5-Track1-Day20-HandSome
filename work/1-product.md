@@ -21,7 +21,7 @@
 - Người 2: ![Snoop - người 2](./img/snoop-2.png)
 
 **Câu trả lời đó có giúp bạn hiểu không, vì sao:**
-- Người 1: …
+- Người 1: Có câu trả lời đã giúp tôi hiểu được từ vựng và đúng trọng tâm của bài giảng 1 cách rõ ràng nhất
 - Người 2: Câu trả lời của Snoop giúp tôi hiểu vì nó đã trả lời đúng trọng tâm kiến thức đồng thời giải thích cũng như chú thích nằm ở đâu trong video.
 
 ## Core Action Card (Bước 2)
